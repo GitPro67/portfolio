@@ -2,7 +2,7 @@
 
 **Quels facteurs expliquent l'urbanisation de nouveaux secteurs dans l'agglomération Lausanne-Morges entre 1985 et 2018 ?**
 
-Matteo Alj · Projet individuel de géoinformatique II, UNIL · décembre 2026 · Projet final(mon_projet.ipynb)
+Matteo Alj · Projet individuel de géoinformatique II, UNIL · décembre 2026 · Rapporz final (mon_projet.ipynb)
 
 ## 1. Contexte et objectifs
 
@@ -103,15 +103,8 @@ Le projet empaqueté (`alj_matteo_projet.zip`, environ 120 Mo) est téléchargea
 
 Il respecte les principes FAIR : il est **trouvable** (lien depuis ce site, métadonnées pour chaque couche : titre, description, unités, source, licence, SCR, auteur, date) et **accessible** (formats ouverts : GeoPackage, GeoTIFF, Jupyter). Il est aussi **interopérable** (EPSG:2056 partout) et **réutilisable** (licences indiquées, notebook ré-exécutable sans les données brutes, graine aléatoire fixe).
 
-## Annexe 1 : schéma de la chaîne de pré-traitements
 
-![Ovales bleus : données sources ; ovales verts : données transformées ; rectangles jaunes : opérations de géotraitement.](img/schema_chaine_pretraitements.png)
-
-*Ovales bleus : données sources ; ovales verts : données transformées ; rectangles jaunes : opérations de géotraitement.*
-
-**Sources des incertitudes de mesure** : OFS, *Statistique de la superficie, erreur d'échantillonnage* ; swisstopo, fiches produit swissBOUNDARIES3D, swissTLM3D et swissALTIRegio.
-
-## Annexe 2 : cartes réalisées dans QGIS
+## Annexe 1 : cartes réalisées dans QGIS
 
 ### Carte des facteurs
 
