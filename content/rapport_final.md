@@ -2,7 +2,7 @@
 
 **Quels facteurs expliquent l'urbanisation de nouveaux secteurs dans l'agglomération Lausanne-Morges entre 1985 et 2018 ?**
 
-Matteo Alj · Projet individuel de géoinformatique II, UNIL · décembre 2026 · Rapporz final (mon_projet.ipynb)
+Matteo Alj · Projet individuel de géoinformatique II, UNIL · décembre 2026 · Rapport final (mon_projet.ipynb)
 
 ## 1. Contexte et objectifs
 
