@@ -99,7 +99,7 @@ Les résidus sont **autocorrélés** (I de Moran = 0,13, p = 0,005). Le modèle 
 
 ## 4. Données et métadonnées
 
-Le projet empaqueté (`alj_matteo_projet.zip`, environ 120 Mo) est téléchargeable ici : **[lien OneDrive à ajouter]**. Il contient `projet.gpkg` (couches classées en groupes `source`, `temp`, `input` et `results`), les rasters `source_mnt.tif`, `mnt_zone.tif` et `pente.tif`, le notebook maître, le README, `requirements.txt`, `environment.yml` et le projet QGIS `projet.qgz` (chemins relatifs).
+Le projet empaqueté (`alj_matteo_projet.zip`, environ 84,7 Mo) est téléchargeable ici : **https://unils-my.sharepoint.com/:u:/r/personal/matteo_alj_unil_ch/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fmatteo%5Falj%5Funil%5Fch%2FDocuments%2Falj%5Fmatteo%5Fprojet%2Ezip&parent=%2Fpersonal%2Fmatteo%5Falj%5Funil%5Fch%2FDocuments&share=cQpqSxXwVQBhTI%5FimlyYOAFhEgUDnXGvxj%2D7c5Kn4kf3DP2IbA**. Il contient `projet.gpkg` (couches classées en groupes `source`, `temp`, `input` et `results`), les rasters `source_mnt.tif`, `mnt_zone.tif` et `pente.tif`, le notebook maître, le README, `requirements.txt`, `environment.yml` et le projet QGIS `projet.qgz` (chemins relatifs).
 
 Il respecte les principes FAIR : il est **trouvable** (lien depuis ce site, métadonnées pour chaque couche : titre, description, unités, source, licence, SCR, auteur, date) et **accessible** (formats ouverts : GeoPackage, GeoTIFF, Jupyter). Il est aussi **interopérable** (EPSG:2056 partout) et **réutilisable** (licences indiquées, notebook ré-exécutable sans les données brutes, graine aléatoire fixe).
 
