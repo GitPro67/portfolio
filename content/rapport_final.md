@@ -2,17 +2,15 @@
 
 **Quels facteurs expliquent l'urbanisation de nouveaux secteurs dans l'agglomération Lausanne-Morges entre 1985 et 2018 ?**
 
-Matteo Alj · Projet individuel de géoinformation, UNIL · décembre 2026 · Notebook maître : [Projet final](mon_projet.ipynb)
+Matteo Alj · Projet individuel de géoinformatique II, UNIL · décembre 2026 · Projet final(mon_projet.ipynb)
 
 ## 1. Contexte et objectifs
 
 La loi sur l'aménagement du territoire et le Projet d'agglomération Lausanne-Morges (PALM) visent à freiner l'étalement urbain et à concentrer la construction dans les secteurs déjà bâtis et bien desservis. Dans les 26 communes du PALM, les points de la statistique de la superficie classés en habitat et infrastructure sont passés de 5067 à 6329 entre les relevés 1979–1985 et 2013–2018 (+1262 ha environ, +25 %), surtout aux dépens de l'agriculture (−1275 points).
 
-```{figure} img/3_utilisation_sol_1985_2018.png
-:name: fig-sol
-:width: 100%
-Utilisation du sol dans les 26 communes du PALM lors des relevés 1979–1985 et 2013–2018 (statistique de la superficie, points de 100 m).
-```
+![Utilisation du sol dans les 26 communes du PALM lors des relevés 1979–1985 et 2013–2018 (statistique de la superficie, points de 100 m).](img/3_utilisation_sol_1985_2018.png)
+
+*Utilisation du sol dans les 26 communes du PALM lors des relevés 1979–1985 et 2013–2018 (statistique de la superficie, points de 100 m).*
 
 **Objectif.** Identifier les facteurs spatiaux qui expliquent pourquoi certains secteurs non bâtis en 1979–1985 se sont urbanisés jusqu'en 2013–2018, et cartographier la probabilité d'urbanisation.
 
@@ -58,19 +56,15 @@ Le modèle est une **régression logistique** (GLM binomial, `statsmodels`) sur 
 
 ### 3.1 Régression spatialisée
 
-```{figure} img/carte_probabilite_qgis.png
-:name: fig-proba
-:width: 100%
-(a) Probabilité d'urbanisation 1985–2018 prédite pour chaque point non bâti en 1985 (classes en quintiles) ; (b) urbanisation réellement observée. Mise en page QGIS.
-```
+![Probabilité d'urbanisation 1985–2018 prédite pour chaque point non bâti en 1985 (classes en quintiles). Les points cerclés de noir se sont réellement urbanisés.](img/7_carte_probabilite.png)
 
-Les probabilités les plus élevées (26–93 %) forment une couronne autour du bâti de 1985, de Morges à Lutry ; les plus faibles (< 2 %) couvrent les forêts du Jorat et les campagnes de l'ouest. La carte (b) montre que les secteurs réellement urbanisés se trouvent surtout dans ces classes élevées.
+*Probabilité d'urbanisation 1985–2018 prédite pour chaque point non bâti en 1985 (classes en quintiles). Les points cerclés de noir se sont réellement urbanisés.*
 
-```{figure} img/5_coefficients.png
-:name: fig-coef
-:width: 75%
-Coefficients standardisés et intervalles de confiance à 95 % (vert : conforme à l'hypothèse, rouge : contraire, gris : non significatif).
-```
+Les probabilités les plus élevées (26–93 %) forment une couronne autour du bâti de 1985, de Morges à Lutry ; les plus faibles (< 2 %) couvrent les forêts du Jorat et les campagnes de l'ouest. Les points réellement urbanisés tombent surtout dans les classes élevées. L'annexe 2 montre, pour chaque secteur, l'hypothèse qui contribue le plus à cette probabilité.
+
+![Coefficients standardisés et intervalles de confiance à 95 % (vert : conforme à l'hypothèse, rouge : contraire, gris : non significatif).](img/5_coefficients.png)
+
+*Coefficients standardisés et intervalles de confiance à 95 % (vert : conforme à l'hypothèse, rouge : contraire, gris : non significatif).*
 
 | Variable (+1 écart-type) | Odds ratio [IC 95 %] | | Variable | Odds ratio [IC 95 %] |
 |---|---|---|---|---|
@@ -85,11 +79,9 @@ Coefficients standardisés et intervalles de confiance à 95 % (vert : conforme 
 
 Sur le jeu de test, le modèle sépare bien les classes (**AUC = 0,85**). Il retrouve la moitié des points urbanisés (sensibilité 0,51), et 45 % de ses prédictions « urbanisé » sont justes (précision 0,45 ; F1 0,48). Son exactitude (0,875) n'atteint pas celle d'un modèle qui prédirait toujours « non urbanisé » (0,887). Avec 11 % de points urbanisés, l'exactitude n'est donc pas une mesure pertinente.
 
-```{figure} img/6_carte_residus.png
-:name: fig-residus
-:width: 85%
-Résidus du jeu de test (y − p) : rouge = urbanisation sous-estimée, bleu = surestimée.
-```
+![Résidus du jeu de test (y − p) : rouge = urbanisation sous-estimée, bleu = surestimée.](img/6_carte_residus.png)
+
+*Résidus du jeu de test (y − p) : rouge = urbanisation sous-estimée, bleu = surestimée.*
 
 Les résidus sont **autocorrélés** (I de Moran = 0,13, p = 0,005). Le modèle sous-estime l'urbanisation à Morges (résidu moyen +0,13), Préverenges (+0,11) et Villars-Sainte-Croix (+0,10), et la surestime à Prilly (−0,12) et Lausanne (−0,06). Ces écarts traduisent des facteurs absents du modèle : zones à bâtir et zones d'activités, espaces verts protégés en ville et rôle de Morges comme second pôle.
 
@@ -99,11 +91,9 @@ Les résidus sont **autocorrélés** (I de Moran = 0,13, p = 0,005). Le modèle 
 - **Estimation.** Les coefficients ont leurs IC à 95 % (tableau ci-dessus). Un **bootstrap de 1000 tirages de blocs** donne pour le test : AUC 0,85 [0,81–0,88], F1 0,48 [0,38–0,55], sensibilité 0,51 [0,36–0,64]. Pour chaque point, l'**IC à 95 % de la probabilité** (méthode delta) a une largeur médiane de 0,025 (0,056 au 3e quartile, 0,34 au maximum pour des combinaisons rares). Un IC est retenu plutôt qu'un intervalle de prédiction, qui n'a pas de sens pour une issue binaire (0 ou 1). L'autocorrélation des résidus rend ces intervalles probablement trop étroits.
 - **Visualisation.** Les quintiles (seuils 2, 5, 10 et 26 %) font ressortir les contrastes relatifs, mais la classe la plus foncée regroupe des probabilités de 26 à 93 %. Les symboles ponctuels suggèrent une surface continue alors que chaque point représente seulement 1 ha.
 
-```{figure} img/7_incertitudes.png
-:name: fig-ic
-:width: 90%
-Largeur de l'intervalle de confiance à 95 % de la probabilité prédite et relation avec la probabilité.
-```
+![Largeur de l'intervalle de confiance à 95 % de la probabilité prédite et relation avec la probabilité.](img/7_incertitudes.png)
+
+*Largeur de l'intervalle de confiance à 95 % de la probabilité prédite et relation avec la probabilité.*
 
 **Limites.** Les zones d'affectation, absentes du modèle, expliquent sans doute une bonne part des résidus. Les relevés reposent sur des photos d'années différentes selon les secteurs, donc la période étudiée varie d'un secteur à l'autre (environ 30 ans).
 
@@ -113,12 +103,28 @@ Le projet empaqueté (`alj_matteo_projet.zip`, environ 120 Mo) est téléchargea
 
 Il respecte les principes FAIR : il est **trouvable** (lien depuis ce site, métadonnées pour chaque couche : titre, description, unités, source, licence, SCR, auteur, date) et **accessible** (formats ouverts : GeoPackage, GeoTIFF, Jupyter). Il est aussi **interopérable** (EPSG:2056 partout) et **réutilisable** (licences indiquées, notebook ré-exécutable sans les données brutes, graine aléatoire fixe).
 
-## Annexe : schéma de la chaîne de pré-traitements
+## Annexe 1 : schéma de la chaîne de pré-traitements
 
-```{figure} img/schema_chaine_pretraitements.png
-:name: fig-schema
-:width: 100%
-Ovales bleus : données sources ; ovales verts : données transformées ; rectangles jaunes : opérations de géotraitement.
-```
+![Ovales bleus : données sources ; ovales verts : données transformées ; rectangles jaunes : opérations de géotraitement.](img/schema_chaine_pretraitements.png)
+
+*Ovales bleus : données sources ; ovales verts : données transformées ; rectangles jaunes : opérations de géotraitement.*
 
 **Sources des incertitudes de mesure** : OFS, *Statistique de la superficie, erreur d'échantillonnage* ; swisstopo, fiches produit swissBOUNDARIES3D, swissTLM3D et swissALTIRegio.
+
+## Annexe 2 : cartes réalisées dans QGIS
+
+### Carte des facteurs
+
+![Facteur qui augmente le plus la probabilité d'urbanisation de chaque secteur non bâti en 1985 (hypothèses H1 à H4, contributions du modèle), là où cette probabilité atteint 10 %. Points noirs : urbanisation observée. Mise en page QGIS.](img/carte_facteurs_qgis.png)
+
+*Facteur qui augmente le plus la probabilité d'urbanisation de chaque secteur non bâti en 1985 (hypothèses H1 à H4, contributions du modèle), là où cette probabilité atteint 10 %. Points noirs : urbanisation observée. Mise en page QGIS.*
+
+Pour chaque secteur, la contribution d'une variable est son coefficient multiplié par sa valeur standardisée ; les contributions sont additionnées par hypothèse, et la couleur indique celle qui augmente le plus la probabilité. Sur les 3590 secteurs dont la probabilité atteint 10 %, le bâti existant (H1) domine dans 3109 (87 %), le relief (H3) dans 260 (7 %), l'accès aux routes et aux gares (H2) dans 195 (5 %) et la position par rapport au lac et au centre (H4) dans 26 seulement (< 1 %). Le vert du nord-est traduit surtout l'effet positif de l'altitude, contraire à H3. Le jaune n'apparaît que vers Morges et Tolochenaz : ces secteurs sont à la fois proches du lac et éloignés de Lausanne, deux effets qui vont alors dans le même sens. Près de Lausanne, ils se compensent, et le bord du lac, déjà largement bâti en 1985, est dominé par H1. La carte confirme ainsi la place centrale du bâti existant et le caractère polycentrique de l'agglomération.
+
+### Carte de probabilité
+
+![Probabilité d'urbanisation 1985–2018 prédite (classes en quintiles) et urbanisation observée (points noirs), avec les limites et les noms des communes. Mise en page QGIS.](img/carte_probabilite_qgis.png)
+
+*Probabilité d'urbanisation 1985–2018 prédite (classes en quintiles) et urbanisation observée (points noirs), avec les limites et les noms des communes. Mise en page QGIS.*
+
+Même résultat que la carte du § 3.1, avec les noms des communes pour se repérer : les points réellement urbanisés se concentrent dans les deux classes les plus élevées, autour du bâti de 1985.
